@@ -1,19 +1,19 @@
 
-<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Portfolio | ENSEEIHT Engineering Student</title>
-    
+    <title>Julien Benazet-Arrieudebat | E-Portfolio</title>
+    <meta name="description" content="E-portfolio of an ENSEEIHT 3EA engineering student and Management Support Apprentice at Enedis.">
+
     <!-- Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Icons: FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -25,10 +25,15 @@
                     },
                     colors: {
                         navy: {
+                            100: '#dbeafe',
                             800: '#1e3a8a',
                             900: '#172554',
                         },
                         accent: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
                             500: '#0ea5e9', // Sky blue
                             600: '#0284c7',
                         }
@@ -38,7 +43,6 @@
         }
     </script>
     <style>
-        /* Custom styles for elements that need extra finesse */
         body { font-family: 'Inter', sans-serif; }
         .glass-nav {
             background: rgba(255, 255, 255, 0.95);
@@ -46,6 +50,8 @@
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
         .section-padding { padding-top: 6rem; padding-bottom: 6rem; }
+        /* Keep anchored sections from hiding under the fixed navbar */
+        section[id] { scroll-margin-top: 4rem; }
         .card-hover {
             transition: all 0.3s ease;
         }
@@ -58,14 +64,14 @@
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-accent-500 selection:text-white">
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 glass-nav transition-shadow duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <!-- Logo / Name -->
-                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                <a href="#welcome" class="flex-shrink-0 flex items-center">
                     <span class="font-bold text-xl tracking-tight text-navy-900">E-Portfolio<span class="text-accent-500">.</span></span>
-                </div>
-                
+                </a>
+
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8">
                     <a href="#welcome" class="text-sm font-medium text-slate-600 hover:text-accent-600 transition-colors">Home</a>
@@ -78,8 +84,8 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-navy-900 focus:outline-none">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="text-slate-600 hover:text-navy-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -101,12 +107,12 @@
     <!-- 1. Welcome Section -->
     <section id="welcome" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-navy-900 overflow-hidden">
         <!-- Background decorative elements -->
-        <div class="absolute inset-0 opacity-10">
+        <div class="absolute inset-0 opacity-10" aria-hidden="true">
             <svg class="absolute left-0 bottom-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0 100C40 0 60 0 100 100Z" fill="#ffffff" />
             </svg>
         </div>
-        
+
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left flex flex-col lg:flex-row items-center">
             <div class="lg:w-2/3 pr-0 lg:pr-12">
                 <span class="text-accent-500 font-semibold tracking-wider uppercase text-sm mb-4 block">Electrical Engineering & Management</span>
@@ -114,8 +120,8 @@
                     Building the future of <br/>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-teal-400">energy and industry.</span>
                 </h1>
-                <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed border-l-4 border-accent-500 pl-4">
-                    "Welcome to my e-portfolio. I am an engineering student in 3EA (Electronics, Electrical Energy, and Automatics) at ENSEEIHT, working as a Management Support Apprentice at Enedis."
+                <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed border-l-4 border-accent-500 pl-4 text-left">
+                    Welcome to my e-portfolio. I am an engineering student in 3EA (Electronics, Electrical Energy and Automation) at ENSEEIHT, working as a Management Support Apprentice at Enedis.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
                     <a href="#projects" class="bg-accent-600 hover:bg-accent-500 text-white font-medium py-3 px-8 rounded-full transition-colors shadow-lg hover:shadow-accent-500/30 text-center">
@@ -126,20 +132,20 @@
                     </a>
                 </div>
             </div>
-            
-            <div class="lg:w-1/3 mt-12 lg:mt-0 relative hidden md:block">
-                <!-- Profile Image Placeholder -->
-                <div class="relative w-64 h-64 mx-auto lg:w-80 lg:h-80">
+
+            <div class="lg:w-1/3 mt-16 lg:mt-0 relative">
+                <!-- Profile Image -->
+                <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto lg:w-80 lg:h-80">
                     <div class="absolute inset-0 bg-gradient-to-tr from-accent-500 to-navy-800 rounded-full animate-pulse opacity-20 blur-xl"></div>
-                    <img src="Designer (1).png" alt="Julien Benazet-arrieudebat" class="relative w-full h-full object-cover rounded-full border-4 border-white/10 shadow-2xl z-10">
-                    
+                    <img src="Designer (1).png" alt="Julien Benazet-Arrieudebat" class="relative w-full h-full object-cover rounded-full border-4 border-white/10 shadow-2xl z-10">
+
                     <!-- Badges -->
                     <div class="absolute -bottom-4 -left-4 bg-white p-3 rounded-xl shadow-xl z-20 flex items-center space-x-2">
-                        <img src="logo-n7.jpg" alt="ENSEEIHT" class="w-8 h-8 rounded-md">
+                        <img src="logo-n7.jpg" alt="" class="w-8 h-8 rounded-md">
                         <span class="text-xs font-bold text-slate-800">ENSEEIHT</span>
                     </div>
-                    <div class="absolute top-8 -right-8 bg-white p-3 rounded-xl shadow-xl z-20 flex items-center space-x-2">
-                        <img src="logo-enedis.jpg" alt="Enedis" class="w-8 h-8 rounded-md">
+                    <div class="absolute top-8 -right-4 sm:-right-8 bg-white p-3 rounded-xl shadow-xl z-20 flex items-center space-x-2">
+                        <img src="logo-enedis.jpg" alt="" class="w-8 h-8 rounded-md">
                         <span class="text-xs font-bold text-slate-800">Enedis</span>
                     </div>
                 </div>
@@ -153,7 +159,7 @@
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Projects & Achievements</h2>
                 <div class="h-1 w-20 bg-accent-500 mx-auto rounded"></div>
-                <p class="mt-6 text-slate-600">During my journey, I was able to carry out various projects on the professional side at Enedis and academic side at ENSEEIHT, which you can check out below</p>
+                <p class="mt-6 text-slate-600">Throughout my studies, I have carried out projects both in a professional setting at Enedis and in an academic setting at ENSEEIHT. You can explore them below.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -161,32 +167,34 @@
                 <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 card-hover">
                     <div class="flex items-center justify-between mb-4">
                         <span class="text-xs font-semibold px-3 py-1 bg-green-100 text-green-700 rounded-full uppercase tracking-wide">Corporate (Enedis)</span>
-                        <i class="fa-solid fa-bolt text-slate-300 text-xl"></i>
+                        <i class="fa-solid fa-bolt text-slate-300 text-xl" aria-hidden="true"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-navy-900 mb-6">Strengthening of the electrical network at aerial risk in the Saint-Porquier area)</h3>
-                    
+                    <h3 class="text-xl font-bold text-navy-900 mb-6">Undergrounding a weather-exposed overhead line in the Saint-Porquier area</h3>
+
                     <div class="space-y-4">
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-bullseye text-accent-500 mr-2"></i> Problem</h4>
-                            <p class="text-sm text-slate-600 mt-1">Enedis regularly encounters weather-related incidents in a wooded area on the overhead network located between SAINT PORQUIER and the CASTELSARRASIN substation. The company therefore wants to move this MV-LV connection underground. This burial has led to the installation of a new transformer substation as well as a restructuring of the network.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-bullseye text-accent-500 mr-2" aria-hidden="true"></i> Problem</h4>
+                            <p class="text-sm text-slate-600 mt-1">Enedis regularly faces weather-related incidents on an overhead line running through a wooded area between Saint-Porquier and the Castelsarrasin substation. The company therefore decided to move this MV/LV connection underground, which required installing a new transformer substation and restructuring the network.</p>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-user-gear text-accent-500 mr-2"></i> Role</h4>
-                            <p class="text-sm text-slate-600 mt-1">Carry out the project design after receiving the problem sheet by going through the study design and choosing the technical solution that is best suited financially and technically.  
-Then prepare the work by ordering the equipment as well as the service from the partner company, making sure the safety prevention plan is properly implemented.  
-Finally, prepare the access points for locking out to integrate the new electrical network into the current distribution system.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-user-gear text-accent-500 mr-2" aria-hidden="true"></i> Role</h4>
+                            <ul class="text-sm text-slate-600 mt-1 list-disc pl-5 space-y-1">
+                                <li>Led the project design from the initial problem sheet: carried out the design study and selected the most suitable solution, both technically and financially.</li>
+                                <li>Prepared the works: ordered the equipment and the contractor's services, and made sure the safety prevention plan was properly applied.</li>
+                                <li>Prepared the lockout points needed to connect the new network section to the existing distribution system.</li>
+                            </ul>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-screwdriver-wrench text-accent-500 mr-2"></i> Methods</h4>
-                            <p class="text-sm text-slate-600 mt-1">Use of Enedis internal software for exporting databases to Excel related to network incidents, calculation software for electrical sizing, and planning software for interventions for contractors and technicians.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-screwdriver-wrench text-accent-500 mr-2" aria-hidden="true"></i> Methods</h4>
+                            <p class="text-sm text-slate-600 mt-1">Enedis internal software to export network incident databases to Excel, calculation software for electrical sizing, and planning software to schedule interventions for contractors and technicians.</p>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-chart-line text-accent-500 mr-2"></i> Outcomes</h4>
-                            <p class="text-sm text-slate-600 mt-1">This project helped address the issue related to service continuity by making the medium and low voltage supply more reliable.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-chart-line text-accent-500 mr-2" aria-hidden="true"></i> Outcomes</h4>
+                            <p class="text-sm text-slate-600 mt-1">The project improved continuity of service by making the medium- and low-voltage supply more reliable.</p>
                         </div>
                         <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                            <h4 class="text-sm font-bold text-navy-900 uppercase flex items-center"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> Lessons Learned</h4>
-                            <p class="text-sm text-slate-700 mt-1">This allowed me to show my skills related to site supervision as well as team organization to successfully carry out the project, but also my knowledge of the distribution network and the equipment that makes it up.</p>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase flex items-center"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2" aria-hidden="true"></i> Lessons Learned</h4>
+                            <p class="text-sm text-slate-700 mt-1">This project allowed me to demonstrate my site supervision and team coordination skills, as well as my knowledge of the distribution network and its equipment.</p>
                         </div>
                     </div>
                 </div>
@@ -195,30 +203,30 @@ Finally, prepare the access points for locking out to integrate the new electric
                 <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 card-hover">
                     <div class="flex items-center justify-between mb-4">
                         <span class="text-xs font-semibold px-3 py-1 bg-blue-100 text-blue-700 rounded-full uppercase tracking-wide">Academic (ENSEEIHT)</span>
-                        <i class="fa-solid fa-microchip text-slate-300 text-xl"></i>
+                        <i class="fa-solid fa-microchip text-slate-300 text-xl" aria-hidden="true"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-navy-900 mb-6">Electronic project on impedance measurement</h3>
-                    
+                    <h3 class="text-xl font-bold text-navy-900 mb-6">Electronic impedance measurement system</h3>
+
                     <div class="space-y-4">
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-bullseye text-accent-500 mr-2"></i> Problem</h4>
-                            <p class="text-sm text-slate-600 mt-1">The goal of the project is to find the real and imaginary values of any impedance using an electronic model designed, sized, and built in a practical group work setting.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-bullseye text-accent-500 mr-2" aria-hidden="true"></i> Problem</h4>
+                            <p class="text-sm text-slate-600 mt-1">The goal of the project was to measure the real and imaginary parts of any impedance using an electronic system designed, sized and built as a group during practical sessions.</p>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-users text-accent-500 mr-2"></i> Role</h4>
-                            <p class="text-sm text-slate-600 mt-1">In this project, I took part in the design and implementation of circuits with operational amplifiers to carry out the different electronic functions of a measurement system. I worked on voltage amplification, filtering, and comparison functions. I also helped with signal characterization in both the time and frequency domains and analyzed the technological limits of the components used (operational amplifiers and analog multiplier) to ensure the proper functioning and reliability of the measurement device.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-users text-accent-500 mr-2" aria-hidden="true"></i> Role</h4>
+                            <p class="text-sm text-slate-600 mt-1">I took part in the design and implementation of op-amp circuits performing the different functions of the measurement chain: voltage amplification, filtering and comparison. I also helped characterize the signals in the time and frequency domains and analyzed the technological limits of the components (operational amplifiers and analog multiplier) to ensure the device worked reliably.</p>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-code text-accent-500 mr-2"></i> Methods</h4>
-                            <p class="text-sm text-slate-600 mt-1">For the smooth running of the project, we had to use oscilloscopes to observe and characterize the signals, signal generators to produce the inputs needed for testing, and breadboards for prototyping the circuits.</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-wave-square text-accent-500 mr-2" aria-hidden="true"></i> Methods</h4>
+                            <p class="text-sm text-slate-600 mt-1">Oscilloscopes to observe and characterize the signals, signal generators to produce the test inputs, and breadboards to prototype the circuits.</p>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-check-circle text-accent-500 mr-2"></i> Outcomes</h4>
-                            <p class="text-sm text-slate-600 mt-1">[Functional mockup, study report, presentation, validated code]</p>
+                            <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center"><i class="fa-solid fa-check-circle text-accent-500 mr-2" aria-hidden="true"></i> Outcomes</h4>
+                            <p class="text-sm text-slate-600 mt-1">We delivered a working prototype able to measure the real and imaginary parts of the tested impedances, with results checked against the theoretical values. The work was documented in a group report and presented orally.</p>
                         </div>
                         <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                            <h4 class="text-sm font-bold text-navy-900 uppercase flex items-center"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> Lessons Learned</h4>
-                            <p class="text-sm text-slate-700 mt-1">[Technical skills acquired, time management, problem-solving]</p>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase flex items-center"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2" aria-hidden="true"></i> Lessons Learned</h4>
+                            <p class="text-sm text-slate-700 mt-1">This project allowed me to strengthen my analog electronics skills, especially designing and sizing op-amp circuits, and to take a rigorous experimental approach to identifying component limits. Working as a team also taught me to share tasks, manage our time across lab sessions and solve problems together when the measurements did not match our expectations.</p>
                         </div>
                     </div>
                 </div>
@@ -233,7 +241,7 @@ Finally, prepare the access points for locking out to integrate the new electric
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-navy-900 mb-4">Career & Goals</h2>
                 <div class="h-1 w-20 bg-accent-500 mx-auto rounded"></div>
-                <p class="mt-6 text-slate-600">Preparation for my professional integration: targeted job applications, optimized LinkedIn profile, and networking.</p>
+                <p class="mt-6 text-slate-600">Preparing my entry into the job market: targeted applications, an optimized LinkedIn profile, and networking.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -242,33 +250,33 @@ Finally, prepare the access points for locking out to integrate the new electric
                     <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 h-full">
                         <div class="flex items-center mb-6">
                             <div class="w-12 h-12 rounded-full bg-navy-100 flex items-center justify-center text-navy-900 mr-4">
-                                <i class="fa-solid fa-file-contract text-xl"></i>
+                                <i class="fa-solid fa-file-contract text-xl" aria-hidden="true"></i>
                             </div>
                             <h3 class="text-2xl font-bold text-navy-900">Targeted Application</h3>
                         </div>
-                        
+
                         <div class="mb-6 pb-6 border-b border-slate-100">
                             <h4 class="font-semibold text-slate-800 mb-2">1. Job Ad</h4>
                             <p class="text-sm text-slate-600 mb-3">Target position (e.g., Business Engineer, Smart Grids Engineer) internationally or in France.</p>
                             <div class="overflow-hidden rounded-lg border border-slate-200 shadow-sm">
-                                <img src="job-ad.png" alt="Target Job Offer - Enedis / Energy Sector" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
+                                <img src="job-ad.png" alt="Targeted job offer in the energy sector" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-300">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:border-accent-300 transition-colors cursor-pointer group">
-                                <i class="fa-solid fa-file-pdf text-3xl text-red-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                            <a href="cv-julien-benazet.pdf" target="_blank" rel="noopener" class="block bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:border-accent-300 transition-colors group">
+                                <i class="fa-solid fa-file-pdf text-3xl text-red-500 mb-3 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                                 <h4 class="font-bold text-slate-800">My CV (English)</h4>
                                 <p class="text-xs text-slate-500 mt-1">CV tailored to the targeted job ad, including my apprenticeship.</p>
-                                <a href="cv-julien-benazet.pdf" class="text-accent-600 text-sm font-medium mt-3 inline-block">View document &rarr;</a>
-                            </div>
-                            
-                            <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:border-accent-300 transition-colors cursor-pointer group">
-                                <i class="fa-solid fa-envelope-open-text text-3xl text-accent-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-accent-600 text-sm font-medium mt-3 inline-block">View document &rarr;</span>
+                            </a>
+
+                            <a href="lettre-motiv.pdf" target="_blank" rel="noopener" class="block bg-blue-50/50 p-5 rounded-xl border border-blue-100 hover:border-accent-300 transition-colors group">
+                                <i class="fa-solid fa-envelope-open-text text-3xl text-accent-500 mb-3 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                                 <h4 class="font-bold text-slate-800">Cover Letter</h4>
                                 <p class="text-xs text-slate-500 mt-1">Cover letter in English addressing the job ad point by point.</p>
-                                <a href="lettre-motiv.pdf" target="_blank" class="text-accent-600 text-sm font-medium mt-3 inline-block">View document &rarr;</a>
-                            </div>
+                                <span class="text-accent-600 text-sm font-medium mt-3 inline-block">View document &rarr;</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -279,10 +287,10 @@ Finally, prepare the access points for locking out to integrate the new electric
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="text-lg font-bold text-navy-900">Professional Network</h3>
-                            <i class="fa-brands fa-linkedin text-blue-600 text-2xl"></i>
+                            <i class="fa-brands fa-linkedin text-blue-600 text-2xl" aria-hidden="true"></i>
                         </div>
                         <p class="text-sm text-slate-600 mb-4">My LinkedIn profile is up to date, highlighting my ENSEEIHT background and current apprenticeship at Enedis.</p>
-                        <a href="https://www.linkedin.com/in/julien-benazet-arrieudebat-5706b827a" target="_blank" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                        <a href="https://www.linkedin.com/in/julien-benazet-arrieudebat-5706b827a" target="_blank" rel="noopener" class="w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
                             Visit my LinkedIn profile
                         </a>
                     </div>
@@ -290,19 +298,19 @@ Finally, prepare the access points for locking out to integrate the new electric
                     <!-- My Job Glasses -->
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                         <h3 class="text-lg font-bold text-navy-900 mb-4 flex items-center">
-                            <i class="fa-solid fa-glasses mr-2 text-accent-500"></i> Networking Interviews
+                            <i class="fa-solid fa-glasses mr-2 text-accent-500" aria-hidden="true"></i> Networking Interviews
                         </h3>
                         <p class="text-xs text-slate-500 mb-4 italic">Two My Job Glasses interviews (who, why, lessons learned).</p>
-                        
+
                         <div class="space-y-4">
                             <div class="border-l-2 border-accent-500 pl-3">
-                                <h4 class="text-sm font-bold text-slate-800">[Contact Name 1]</h4>
-                                <p class="text-xs text-slate-600">Role & Company</p>
+                                <h4 class="text-sm font-bold text-slate-800">[TODO: Contact Name 1]</h4>
+                                <p class="text-xs text-slate-600">[Role & Company]</p>
                                 <p class="text-xs text-slate-500 mt-1"><strong>What I learned:</strong> [Brief summary of the exchange and advice obtained]</p>
                             </div>
                             <div class="border-l-2 border-accent-500 pl-3">
-                                <h4 class="text-sm font-bold text-slate-800">[Contact Name 2]</h4>
-                                <p class="text-xs text-slate-600">Role & Company</p>
+                                <h4 class="text-sm font-bold text-slate-800">[TODO: Contact Name 2]</h4>
+                                <p class="text-xs text-slate-600">[Role & Company]</p>
                                 <p class="text-xs text-slate-500 mt-1"><strong>What I learned:</strong> [Brief summary of the exchange and advice obtained]</p>
                             </div>
                         </div>
@@ -310,14 +318,15 @@ Finally, prepare the access points for locking out to integrate the new electric
 
                     <!-- Elevator Pitch -->
                     <div class="bg-navy-900 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-20">
+                        <div class="absolute top-0 right-0 p-4 opacity-20" aria-hidden="true">
                             <i class="fa-solid fa-video text-6xl"></i>
                         </div>
                         <h3 class="text-lg font-bold mb-2 relative z-10">Elevator Pitch</h3>
                         <p class="text-xs text-slate-300 mb-4 relative z-10">3-min video (English): present, past (brief), future.</p>
-                        <button class="bg-white text-navy-900 text-sm font-bold py-2 px-4 rounded-lg w-full hover:bg-accent-50 transition-colors relative z-10 flex justify-center items-center">
-                            <i class="fa-solid fa-play-circle mr-2"></i> Play video
-                        </button>
+                        <!-- TODO: replace "#" with the video link (YouTube unlisted, Google Drive…) -->
+                        <a href="#" target="_blank" rel="noopener" class="bg-white text-navy-900 text-sm font-bold py-2 px-4 rounded-lg w-full hover:bg-accent-50 transition-colors relative z-10 flex justify-center items-center">
+                            <i class="fa-solid fa-play-circle mr-2" aria-hidden="true"></i> Play video
+                        </a>
                     </div>
                 </div>
             </div>
@@ -331,28 +340,29 @@ Finally, prepare the access points for locking out to integrate the new electric
                 <div class="max-w-2xl">
                     <h2 class="text-3xl font-bold text-navy-900 mb-2">International Mobility Project</h2>
                     <div class="h-1 w-16 bg-accent-500 rounded mb-4"></div>
-                    <p class="text-slate-600">Exploring destinations to validate the required international experience, in alignment with my apprenticeship at Enedis.</p>
+                    <p class="text-slate-600">Exploring destinations to complete the required international experience, in line with my apprenticeship at Enedis.</p>
                 </div>
-                <div class="mt-6 md:mt-0 opacity-20 hidden md:block">
+                <div class="mt-6 md:mt-0 opacity-20 hidden md:block" aria-hidden="true">
                     <i class="fa-solid fa-earth-europe text-8xl text-navy-900"></i>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Destination 1 -->
                 <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 card-hover">
                     <div class="h-32 bg-slate-200 relative">
-                        <img src="https://placehold.co/600x300/1e293b/ffffff?text=Destination+1" alt="Destination" class="w-full h-full object-cover">
+                        <!-- TODO: replace with a real photo (e.g. nepal.jpg) -->
+                        <img src="https://placehold.co/600x300/1e293b/ffffff?text=Nepal" alt="Rural Nepal" class="w-full h-full object-cover">
                         <div class="absolute top-3 right-3 bg-white px-2 py-1 rounded text-xs font-bold text-navy-900 shadow">Choice 1</div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">[Country / City / University]</h3>
+                        <h3 class="text-xl font-bold text-slate-800 mb-1">Nepal – Électriciens sans frontières</h3>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Humanitarian mission</p>
                         <p class="text-sm font-semibold text-accent-600 mb-3">Motivations:</p>
-                        <p class="text-sm text-slate-600 mb-4">[Why this destination? Culture, academic excellence in energy/electronics...]</p>
-                        
+                        <p class="text-sm text-slate-600 mb-4">I want to take part in a humanitarian mission with Électriciens sans frontières (Electricians Without Borders) in Nepal, contributing to a rural electrification project. I am driven by the values and the cause behind this association: giving isolated communities access to electricity, which is essential for health, education and economic development. It is also an opportunity to put my electrical engineering skills to use in a demanding and meaningful context.</p>
                         <div class="bg-slate-50 p-3 rounded border border-slate-200">
-                            <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-briefcase text-slate-400 mr-1"></i> Enedis Feasibility:</p>
-                            <p class="text-xs text-slate-500 mt-1">[Secondment terms, company agreement, targeted period]</p>
+                            <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-briefcase text-slate-400 mr-1" aria-hidden="true"></i> Enedis Feasibility:</p>
+                            <p class="text-xs text-slate-500 mt-1">To be discussed with my apprenticeship tutor and ENSEEIHT: mission period, duration and leave arrangements.</p>
                         </div>
                     </div>
                 </div>
@@ -360,35 +370,17 @@ Finally, prepare the access points for locking out to integrate the new electric
                 <!-- Destination 2 -->
                 <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 card-hover">
                     <div class="h-32 bg-slate-200 relative">
-                        <img src="https://placehold.co/600x300/334155/ffffff?text=Destination+2" alt="Destination" class="w-full h-full object-cover">
+                        <img src="https://placehold.co/600x300/334155/ffffff?text=EDF+International" alt="EDF Group international assignment" class="w-full h-full object-cover">
                         <div class="absolute top-3 right-3 bg-white px-2 py-1 rounded text-xs font-bold text-navy-900 shadow">Choice 2</div>
                     </div>
                     <div class="p-6">
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">[Country / City / University]</h3>
+                        <h3 class="text-xl font-bold text-slate-800 mb-1">EDF Group – International assignment</h3>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Intra-group exchange</p>
                         <p class="text-sm font-semibold text-accent-600 mb-3">Motivations:</p>
-                        <p class="text-sm text-slate-600 mb-4">[Discovering a new energy market, learning a language...]</p>
-                        
+                        <p class="text-sm text-slate-600 mb-4">I would like to take part in an exchange with another entity of the group, EDF International, for an assignment abroad. It would allow me to discover how energy projects are carried out in a different country and market, to work in an international and multicultural environment, and to improve my language skills, while broadening my vision of the group beyond the distribution network.</p>
                         <div class="bg-slate-50 p-3 rounded border border-slate-200">
-                            <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-briefcase text-slate-400 mr-1"></i> Enedis Feasibility:</p>
-                            <p class="text-xs text-slate-500 mt-1">[Practical and logistical arrangements]</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Destination 3 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 card-hover">
-                    <div class="h-32 bg-slate-200 relative">
-                        <img src="https://placehold.co/600x300/475569/ffffff?text=Destination+3" alt="Destination" class="w-full h-full object-cover">
-                        <div class="absolute top-3 right-3 bg-white px-2 py-1 rounded text-xs font-bold text-navy-900 shadow">Choice 3</div>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-slate-800 mb-2">[Country / City / University]</h3>
-                        <p class="text-sm font-semibold text-accent-600 mb-3">Motivations:</p>
-                        <p class="text-sm text-slate-600 mb-4">[ENSEEIHT partner network, personal appeal...]</p>
-                        
-                        <div class="bg-slate-50 p-3 rounded border border-slate-200">
-                            <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-briefcase text-slate-400 mr-1"></i> Enedis Feasibility:</p>
-                            <p class="text-xs text-slate-500 mt-1">[Backup plan or alternative option]</p>
+                            <p class="text-xs font-semibold text-slate-700"><i class="fa-solid fa-briefcase text-slate-400 mr-1" aria-hidden="true"></i> Enedis Feasibility:</p>
+                            <p class="text-xs text-slate-500 mt-1">As Enedis is a subsidiary of the EDF Group, this exchange would fall within internal group mobility. Destination, duration and terms to be defined with my apprenticeship tutor and HR.</p>
                         </div>
                     </div>
                 </div>
@@ -406,40 +398,36 @@ Finally, prepare the access points for locking out to integrate the new electric
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Sport -->
                 <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-2xl text-center hover:bg-slate-800 transition-colors">
                     <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4 text-accent-400 text-2xl">
-                        <i class="fa-solid fa-person-running"></i>
+                        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Sports</h3>
-                    <p class="text-sm text-slate-400">[Ex: Marathon running, team spirit in rugby, pushing one's limits]</p>
+                    <p class="text-sm text-slate-400">[TODO: e.g. marathon running, team spirit in rugby, pushing one's limits]</p>
                 </div>
 
-                <!-- Arts -->
                 <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-2xl text-center hover:bg-slate-800 transition-colors">
                     <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4 text-pink-400 text-2xl">
-                        <i class="fa-solid fa-palette"></i>
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Arts & Culture</h3>
-                    <p class="text-sm text-slate-400">[Ex: Photography, music, creativity applied to problem-solving]</p>
+                    <p class="text-sm text-slate-400">[TODO: e.g. photography, music, creativity applied to problem-solving]</p>
                 </div>
 
-                <!-- Associations -->
                 <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-2xl text-center hover:bg-slate-800 transition-colors">
                     <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4 text-yellow-400 text-2xl">
-                        <i class="fa-solid fa-users"></i>
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Volunteering & Student Life</h3>
-                    <p class="text-sm text-slate-400">[Ex: Student Union (BDE) member, N7 robotics club, event organization]</p>
+                    <p class="text-sm text-slate-400">[TODO: e.g. Student Union (BDE) member, N7 robotics club, event organization]</p>
                 </div>
 
-                <!-- Personal Projects -->
                 <div class="bg-slate-800/50 backdrop-blur border border-slate-700 p-6 rounded-2xl text-center hover:bg-slate-800 transition-colors">
                     <div class="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-4 text-green-400 text-2xl">
-                        <i class="fa-solid fa-rocket"></i>
+                        <i class="fa-solid fa-rocket" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg font-bold mb-2">Personal Projects</h3>
-                    <p class="text-sm text-slate-400">[Ex: 3D printing, home automation, Arduino programming at home]</p>
+                    <p class="text-sm text-slate-400">[TODO: e.g. 3D printing, home automation, Arduino programming]</p>
                 </div>
             </div>
         </div>
@@ -450,51 +438,49 @@ Finally, prepare the access points for locking out to integrate the new electric
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden flex flex-col md:flex-row">
                 <div class="md:w-2/5 bg-accent-600 p-10 text-white flex flex-col justify-center">
-                    <i class="fa-solid fa-hand-holding-heart text-5xl mb-6 opacity-80"></i>
+                    <i class="fa-solid fa-hand-holding-heart text-5xl mb-6 opacity-80" aria-hidden="true"></i>
                     <h2 class="text-3xl font-bold mb-4">Civic Engagement (CSR)</h2>
                     <p class="text-accent-100 mb-8">Societal involvement and validation of the mandatory engagement hours for the engineering degree.</p>
-                    
-                    <!-- Progress Bar -->
-                    <div class="bg-navy-900/30 rounded-lg p-5">
+
+                    <!-- Progress Bar: set data-done and data-total to your real hours -->
+                    <div class="bg-navy-900/30 rounded-lg p-5" id="csr-progress" data-done="0" data-total="0">
                         <div class="flex justify-between text-sm font-semibold mb-2">
                             <span>CSR Progress</span>
-                            <span>[XX] / [Total] Hours</span>
+                            <span id="csr-label">[XX] / [Total] Hours</span>
                         </div>
                         <div class="w-full bg-white/20 rounded-full h-2.5">
-                            <div class="bg-white h-2.5 rounded-full" style="width: 45%"></div>
+                            <div id="csr-bar" class="bg-white h-2.5 rounded-full" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="md:w-3/5 p-10 lg:p-12">
                     <h3 class="text-xl font-bold text-navy-900 mb-6 border-b border-slate-100 pb-4">Completed or Planned Actions</h3>
-                    
+
                     <div class="space-y-6">
-                        <!-- Action 1 -->
                         <div class="flex">
                             <div class="flex-shrink-0 mt-1">
                                 <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center border border-green-200">
-                                    <i class="fa-solid fa-check text-green-600 text-xs"></i>
+                                    <i class="fa-solid fa-check text-green-600 text-xs" aria-hidden="true"></i>
                                 </div>
                             </div>
                             <div class="ml-4">
-                                <h4 class="text-base font-bold text-slate-800">[Title of the completed action]</h4>
+                                <h4 class="text-base font-bold text-slate-800">[TODO: Title of the completed action]</h4>
                                 <p class="text-xs text-accent-600 font-semibold mb-1">[Date] • [Number] hours</p>
-                                <p class="text-sm text-slate-600">Detailed description of the mission (e.g., Tutoring, food aid, ecological awareness). Personal impact and contribution to the community.</p>
+                                <p class="text-sm text-slate-600">[Description of the mission (e.g. tutoring, food aid, ecological awareness), personal impact and contribution to the community.]</p>
                             </div>
                         </div>
-                        
-                        <!-- Action 2 -->
+
                         <div class="flex">
                             <div class="flex-shrink-0 mt-1">
                                 <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border border-slate-200">
-                                    <i class="fa-solid fa-hourglass-half text-slate-500 text-xs"></i>
+                                    <i class="fa-solid fa-hourglass-half text-slate-500 text-xs" aria-hidden="true"></i>
                                 </div>
                             </div>
                             <div class="ml-4">
-                                <h4 class="text-base font-bold text-slate-800">[Title of the planned action]</h4>
+                                <h4 class="text-base font-bold text-slate-800">[TODO: Title of the planned action]</h4>
                                 <p class="text-xs text-slate-500 font-semibold mb-1">Planned for [Month/Year] • [Number] estimated hours</p>
-                                <p class="text-sm text-slate-600">Description of the future project. Target host organization (Red Cross, Secours Populaire, student solidarity associations).</p>
+                                <p class="text-sm text-slate-600">[Description of the future project and target host organization (Red Cross, Secours Populaire, student solidarity associations).]</p>
                             </div>
                         </div>
                     </div>
@@ -509,61 +495,64 @@ Finally, prepare the access points for locking out to integrate the new electric
             <h2 class="text-xl font-bold text-white tracking-tight mb-4">E-Portfolio<span class="text-accent-500">.</span></h2>
             <p class="text-sm mb-6 max-w-md mx-auto">Prepared as part of the "Marketing 4 Careers" module - ENSEEIHT - Enedis Apprenticeship.</p>
             <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://linkedin.com/in/julien-benazet-arrieudebat" class="text-slate-400 hover:text-white transition-colors">
+                <a href="https://www.linkedin.com/in/julien-benazet-arrieudebat-5706b827a" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors">
                     <span class="sr-only">LinkedIn</span>
-                    <i class="fa-brands fa-linkedin text-xl"></i>
+                    <i class="fa-brands fa-linkedin text-xl" aria-hidden="true"></i>
                 </a>
-                <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                <!-- TODO: replace with https://github.com/<your-username> -->
+                <a href="#" target="_blank" rel="noopener" class="text-slate-400 hover:text-white transition-colors">
                     <span class="sr-only">GitHub</span>
-                    <i class="fa-brands fa-github text-xl"></i>
+                    <i class="fa-brands fa-github text-xl" aria-hidden="true"></i>
                 </a>
-                <a href="mailto:#" class="text-slate-400 hover:text-white transition-colors">
+                <!-- TODO: replace with mailto:your.address@example.com -->
+                <a href="mailto:" class="text-slate-400 hover:text-white transition-colors">
                     <span class="sr-only">Email</span>
-                    <i class="fa-solid fa-envelope text-xl"></i>
+                    <i class="fa-solid fa-envelope text-xl" aria-hidden="true"></i>
                 </a>
             </div>
             <p class="text-xs border-t border-navy-800 pt-8">
-                &copy; 2026 ENSEEIHT 3EA Student. All rights reserved.
+                &copy; <span id="year">2026</span> Julien Benazet-Arrieudebat. All rights reserved.
             </p>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script>
-        // Mobile Menu Toggle
+        // Mobile menu toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
 
         btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
+            const isOpen = menu.classList.toggle('hidden') === false;
+            btn.setAttribute('aria-expanded', String(isOpen));
         });
 
         // Close mobile menu when a link is clicked
-        const mobileLinks = menu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
+        menu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 menu.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
             });
         });
 
-        // Navbar styling on scroll
+        // Navbar shadow on scroll
         const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.classList.add('shadow-md');
-                navbar.classList.add('py-0');
-                navbar.classList.remove('py-2');
-            } else {
-                navbar.classList.remove('shadow-md');
-                navbar.classList.add('py-2');
-                navbar.classList.remove('py-0');
-            }
-        });
-        
-        // Initial setup for navbar padding
-        if (window.scrollY <= 20) {
-            navbar.classList.add('py-2');
+        const updateNav = () => navbar.classList.toggle('shadow-md', window.scrollY > 20);
+        window.addEventListener('scroll', updateNav, { passive: true });
+        updateNav();
+
+        // CSR progress bar computed from data-done / data-total
+        const csr = document.getElementById('csr-progress');
+        const done = Number(csr.dataset.done);
+        const total = Number(csr.dataset.total);
+        if (total > 0) {
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            document.getElementById('csr-bar').style.width = pct + '%';
+            document.getElementById('csr-label').textContent = `${done} / ${total} Hours`;
         }
+
+        // Footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 </html>
